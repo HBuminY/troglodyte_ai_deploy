@@ -1,0 +1,76 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum CoolingType {
+  WATER
+  AIR
+}
+
+enum HeatingEnergySource {
+  ELECTRIC
+  GAS
+  WASTE_HEAT
+}
+
+model User {
+  id        String   @id // Maps to Supabase auth.users id
+  email     String   @unique
+  role      Role     @default(USER)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model TestTable {
+  id        Int      @id @default(autoincrement())
+  message   String
+  createdAt DateTime @default(now())
+}
+
+model Datacenter {
+  id                        String   @id @default(uuid())
+  name                      String
+  latitude                  Float    // Coordinate location
+  longitude                 Float    // Coordinate location
+  avgElectricConsumptionKw  Float    // Average electric consumption in kW
+  pue                       Float    // Power Usage Effectiveness
+  coolingType               CoolingType // WATER or AIR
+  avgCoolingEnergyKw        Float    // Average energy used for cooling in kW
+  avgNetworkUsageTbps       Float    // Average network usage in Tbps
+  renewableEnergyPercentage Float    // Percentage of renewable energy (0-100%)
+  createdAt                 DateTime @default(now())
+  updatedAt                 DateTime @updatedAt
+}
+
+model Greenhouse {
+  id                        String   @id @default(uuid())
+  name                      String
+  latitude                  Float    // Coordinate location
+  longitude                 Float    // Coordinate location
+  idealTemperatureC         Float    // Ideal temperature in Celsius
+  currentTemperatureC       Float    // Current temperature in Celsius
+  heatSupportFromDatacenterJoules Float // Heat energy received from the datacenter in Joules
+  heatingEnergySource       HeatingEnergySource // ELECTRIC, GAS, or WASTE_HEAT
+  avgElectricConsumptionKw  Float    // Average electric consumption in kW
+  waterUsageLitersPerDay    Float    // Water usage for plants & cooling
+  co2EnrichmentTargetPpm    Float    // Supplemental CO2 usage target
+  carbonFootprintMt         Float    // Carbon footprint (Metric tons CO2e)
+  createdAt                 DateTime @default(now())
+  updatedAt                 DateTime @updatedAt
+}
+
+model EvdsCache{
+  id                        String   @id @default(uuid())
+  api_response              String
+  createdAt                 DateTime @default(now())
+  updatedAt                 DateTime @updatedAt
+}
